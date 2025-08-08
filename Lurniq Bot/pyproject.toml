@@ -1,0 +1,60 @@
+[project]
+name = "lurniq"
+version = "0.1.0"
+description = "LurnIQ - Specialized Graphic Design Chatbot with RAG and Long-term Memory"
+readme = "README.md"
+requires-python = ">=3.12.3"
+dependencies = [
+    "fastapi>=0.104.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "openai>=1.12.0",
+    "qdrant-client>=1.7.0",
+    "pymongo>=4.6.0",
+    "motor>=3.3.0",
+    "uvicorn[standard]>=0.24.0",
+    "python-dotenv>=1.0.0",
+    "numpy>=1.24.0",
+    "pypdf>=4.0.0",
+    "pdfplumber>=0.10.0",
+    "markdown>=3.5.0",
+    "python-multipart>=0.0.6",
+    "requests>=2.32.4",
+    "opik>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "httpx>=0.25.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+]
+
+[project.scripts]
+lurniq = "lurniq.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
+markers = [
+    "integration: marks tests as integration tests (may require external services)",
+    "unit: marks tests as unit tests (isolated, no external dependencies)",
+]
+lurniq = "lurniq.main:app"
